@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react'
-import { getAllToDos } from '../services/TodoServices'
+import { getAllToDos ,deleteTodo} from '../services/TodoServices'
 import { useNavigate } from 'react-router-dom'
 const ListTodoComponent = () => {
     const dummyData = [
@@ -46,6 +46,27 @@ const ListTodoComponent = () => {
         navigate('/add-todo')
     }
 
+    function updateTodo(e,id){
+        e.preventDefault()
+        console.log(id)
+        navigate(`/update-todo/${id}`)
+    }
+
+    function removeTodo(e,id){
+        e.preventDefault()
+        deleteTodo(id).then((response)=>{
+            console.log(response.data)
+            listTodos()
+        }).catch((e)=>{console.error(e)})
+
+    }
+
+    function markComplete(id){
+
+    }
+    function markIncomplete(id){
+
+    }
     return (
         <div className='container'>
             <h2 className='text-center'>List of Todo</h2>
@@ -57,6 +78,7 @@ const ListTodoComponent = () => {
                             <th>Title</th>
                             <th>Description</th>
                             <th>Completed</th>
+                            <th>Action</th>
                         </tr>
 
                     </thead>
@@ -67,6 +89,12 @@ const ListTodoComponent = () => {
                                     <td>{todo.title}</td>
                                     <td>{todo.description}</td>
                                     <td>{todo.completed ? "Yes" : "False"}</td>
+                                    <td>
+                                        <button className='btn btn-info' onClick={(e)=>updateTodo(e,todo.id)}>Update</button>
+                                        <button className='btn btn-danger' onClick={(e)=>removeTodo(e,todo.id)}>Delete</button>
+                                        <button className='btn btn-success' onClick={(e)=>markComplete(todo.id)}>Complete</button>
+                                        <button className='btn btn-info' onClick={(e)=>markIncomplete(todo.id)}>In-Complete</button>
+                                    </td>
                                 </tr>
                             )
                         }

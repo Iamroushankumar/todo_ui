@@ -18,6 +18,7 @@ function App() {
           <Route path="/" element={<ListTodoComponent />}></Route>
           <Route path='/todos' element={<ListTodoComponent/>}></Route>
           <Route path='/add-todo' element={<AddTodoComponent/>}></Route>
+          <Route path='/update-todo/:id' element={<AddTodoComponent/>}></Route>
         </Routes>
         <FooterComponent />
       </BrowserRouter>
