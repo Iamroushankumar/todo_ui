@@ -31,7 +31,7 @@ const navigate = useNavigate()
     saveTodo(todo).then(response=>{
       console.log(response.data)
       navigate('/todos')
-    }).catch(error=>{
+    }).catch((error)=>{
       console.error(error)
     })
 

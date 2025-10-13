@@ -1,9 +1,17 @@
 
 import axios from "axios"
+import { getToken } from "./AuthService"
 
 const BASE_URL = "http://localhost:8080/api/todos"
 
+axios.interceptors.request.use((conf)=>{
+    conf.headers['Authorization'] = getToken()
+    return conf;
 
+},(error)=>{
+
+return Promise.reject(error)
+})
 
 
 export const getAllToDos = () =>  axios.get(BASE_URL + "/getAll")
