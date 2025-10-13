@@ -3,6 +3,7 @@ import { useState ,useEffect} from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useParams } from 'react-router-dom'
 import { saveTodo,getTodo } from '../services/TodoServices'
+import { updateTodo } from '../services/TodoServices'
 const AddTodoComponent = () => {
 
   const [title,setTitle] = useState(' ')
@@ -21,6 +22,10 @@ const navigate = useNavigate()
     e.preventDefault()
     const todo = {title,description,completed}
     if(id){
+      updateTodo(id,todo).then((response)=>{
+        console.log(response.data)
+        navigate('/todos')
+      }).catch((e)=>{console.error(e)})
 
     }else{
     saveTodo(todo).then(response=>{

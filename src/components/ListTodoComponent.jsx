@@ -1,29 +1,29 @@
 import React, { useEffect, useState } from 'react'
-import { getAllToDos ,deleteTodo} from '../services/TodoServices'
+import { getAllToDos ,deleteTodo,updateTodo,markComplete,markIncomplete} from '../services/TodoServices'
 import { useNavigate } from 'react-router-dom'
 const ListTodoComponent = () => {
     const dummyData = [
-        {
-            "id": 1,
-            "title": "Java",
-            "description": "Learn Java",
-            "completed": true,
+        // {
+        //     "id": 1,
+        //     "title": "Java",
+        //     "description": "Learn Java",
+        //     "completed": true,
 
-        },
-        {
-            "id": 2,
-            "title": "Java",
-            "description": "Learn Java",
-            "completed": true,
+        // },
+        // {
+        //     "id": 2,
+        //     "title": "Java",
+        //     "description": "Learn Java",
+        //     "completed": true,
 
-        },
-        {
-            "id": 3,
-            "title": "Java",
-            "description": "Learn Java",
-            "completed": false,
+        // },
+        // {
+        //     "id": 3,
+        //     "title": "Java",
+        //     "description": "Learn Java",
+        //     "completed": false,
 
-        }
+        // }
     ]
 
     const [todos, setTodo] = useState(dummyData)
@@ -61,11 +61,20 @@ const ListTodoComponent = () => {
 
     }
 
-    function markComplete(id){
+    function makeComplete(e,id){
+        e.preventDefault()
+        markComplete(id).then((response)=>{
+            console.log(response.data)
+            listTodos()
+        }).catch((e)=>{console.error(e)})
+
 
     }
-    function markIncomplete(id){
-
+    function makeIncomplete(e,id){
+         markIncomplete(id).then((response)=>{
+            console.log(response.data)
+            listTodos()
+         }).catch((e)=>{console.error(e)})
     }
     return (
         <div className='container'>
@@ -92,8 +101,8 @@ const ListTodoComponent = () => {
                                     <td>
                                         <button className='btn btn-info' onClick={(e)=>updateTodo(e,todo.id)}>Update</button>
                                         <button className='btn btn-danger' onClick={(e)=>removeTodo(e,todo.id)}>Delete</button>
-                                        <button className='btn btn-success' onClick={(e)=>markComplete(todo.id)}>Complete</button>
-                                        <button className='btn btn-info' onClick={(e)=>markIncomplete(todo.id)}>In-Complete</button>
+                                        <button className='btn btn-success' onClick={(e)=>makeComplete(e,todo.id)}>Complete</button>
+                                        <button className='btn btn-info' onClick={(e)=>makeIncomplete(e,todo.id)}>In-Complete</button>
                                     </td>
                                 </tr>
                             )
